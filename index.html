@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMARTVEG</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f8f1;color:#24352a}
+header{background:#176b3a;color:white;text-align:center;padding:22px}
+header h1{margin:0;font-size:30px}
+nav{background:#104c2c;padding:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+button{background:#238b50;color:white;border:0;padding:12px 15px;border-radius:7px;cursor:pointer;margin:3px}
+nav button{background:white;color:#176b3a}
+main{max-width:850px;margin:auto;padding:12px}
+.page{display:none;background:white;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
+.page.active{display:block}
+h2,h3{color:#176b3a}
+input,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #bdcfbf;border-radius:7px;font-size:15px}
+label{font-weight:bold}
+.card{background:#edf7ee;padding:15px;border-radius:9px;margin:12px 0}
+.actions{display:flex;gap:10px;margin-top:20px}
+.actions button{flex:1}
+.back{background:#64748b}
+.next{background:#176b3a}
+.photo{width:100%;max-height:250px;object-fit:contain;margin:10px 0;background:#f5faf5}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:1px solid #cbdccb;padding:8px;text-align:left;font-size:13px}
+th{background:#dcefe0}
+footer{background:#104c2c;color:white;text-align:center;padding:20px}
+.stat{display:inline-block;background:#e2f4e5;padding:15px;margin:5px;border-radius:8px}
+.small{font-size:12px;color:#64746a}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌱 SMARTVEG</h1>
+<p>Smart Vegetable Waste Management System</p>
+<p>Save Vegetables • Save Money • Save Nature</p>
+</header>
+
+<nav>
+<button onclick="go(0)">Home</button>
+<button onclick="go(1)">Vendor</button>
+<button onclick="go(2)">Hotel</button>
+<button onclick="go(3)">Marketplace</button>
+<button onclick="go(4)">Prediction</button>
+<button onclick="go(5)">Admin</button>
+<button onclick="go(6)">About</button>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="p0">
+<h2>Welcome to SMARTVEG 🌱</h2>
+<p>Smart Vegetable Waste Management System</p>
+<p>SMARTVEG helps vegetable vendors and hotels manage vegetable stock, reduce wastage and convert vegetable waste into useful products.</p>
+<div class="card">
+<h3>Our Concept</h3>
+<p>Pre-Waste Action – Take action before vegetables become waste.</p>
+</div>
+<button onclick="go(1)">Vendor Login</button>
+<button onclick="go(2)">Hotel Login</button>
+<button onclick="go(3)">Marketplace</button>
+<div class="actions">
+<button class="back" onclick="go(0)">Back</button>
+<button class="next" onclick="go(1)">Next →</button>
+</div>
+</section>
+
+<!-- VENDOR -->
+<section class="page" id="p1">
+<h2>🏪 Vendor Dashboard</h2>
+<div class="card">
+<h3>Vendor Login</h3>
+<label>Vendor Name</label>
+<input id="vn" placeholder="Enter vendor name">
+<label>Shop Name</label>
+<input id="vs" placeholder="Enter shop name">
+<button onclick="login('vendor')">Login</button>
+<p id="vw"></p>
+</div>
+
+<div class="card">
+<h3>📸 Vegetable Photo Upload</h3>
+<input type="file" accept="image/*" capture="environment" onchange="photo(this,'vp')">
+<img id="vp" class="photo" style="display:none">
+<p class="small">Camera or Gallery – Select vegetable photo.</p>
+</div>
+
+<div class="card">
+<h3>Stock Management</h3>
+<label>Vegetable Name</label>
+<input id="vv" placeholder="Tomato">
+<label>Quantity (KG)</label>
+<input id="vq" type="number" min="0">
+<label>Purchase Price per KG (₹)</label>
+<input id="vb" type="number" min="0">
+<label>Selling Price per KG (₹)</label>
+<input id="vsell" type="number" min="0">
+<button onclick="addVendor()">Add Stock</button>
+<div id="vt"></div>
+</div>
+
+<div class="card">
+<h3>Profit & Loss Analysis</h3>
+<label>Quantity Sold (KG)</label>
+<input id="sold" type="number" min="0">
+<label>Wasted Quantity (KG)</label>
+<input id="waste" type="number" min="0">
+<label>Other Cost (₹)</label>
+<input id="cost" type="number" min="0">
+<button onclick="profit()">Calculate Profit / Loss</button>
+<div id="profitResult"></div>
+</div>
+
+<div class="card">
+<h3>Stock History</h3>
+<div id="vh"></div>
+</div>
+<div class="actions">
+<button class="back" onclick="go(0)">← Back</button>
+<button class="next" onclick="go(2)">Next →</button>
+</div>
+</section>
+
+<!-- HOTEL -->
+<section class="page" id="p2">
+<h2>🏨 Hotel Dashboard</h2>
+<div class="card">
+<h3>Hotel Login</h3>
+<label>Hotel Name</label>
+<input id="hn" placeholder="Hotel name">
+<label>Manager Name</label>
+<input id="hm" placeholder="Manager name">
+<button onclick="login('hotel')">Login</button>
+<p id="hw"></p>
+</div>
+
+<div class="card">
+<h3>📸 Vegetable Photo Upload</h3>
+<input type="file" accept="image/*" capture="environment" onchange="photo(this,'hp')">
+<img id="hp" class="photo" style="display:none">
+<p class="small">Camera or Gallery – Select vegetable photo.</p>
+</div>
+
+<div class="card">
+<h3>Hotel Stock Management</h3>
+<label>Vegetable Name</label>
+<input id="hv" placeholder="Vegetable name">
+<label>Quantity (KG)</label>
+<input id="hq" type="number" min="0">
+<button onclick="addHotel()">Add Hotel Stock</button>
+<div id="ht"></div>
+</div>
+<div class="card">
+<h3>Hotel Stock History</h3>
+<div id="hh"></div>
+</div>
+<div class="actions">
+<button class="back" onclick="go(1)">← Back</button>
+<button class="next" onclick="go(3)">Next →</button>
+</div>
+</section>
+
+<!-- MARKETPLACE -->
+<section class="page" id="p3">
+<h2>🥬 SMARTVEG Marketplace</h2>
+<div class="card">
+<h3>Post Vegetable Stock</h3>
+<label>Vegetable Name</label>
+<input id="mv" placeholder="Vegetable name">
+<label>Quantity (KG)</label>
+<input id="mq" type="number" min="0">
+<label>Price per KG (₹)</label>
+<input id="mp" type="number" min="0">
+<button onclick="postMarket()">Post Stock</button>
+</div>
+<div class="card">
+<h3>Available Vegetables</h3>
+<div id="mt"></div>
+</div>
+<div class="card">
+<h3>Purchase Requests</h3>
+<div id="rt"></div>
+</div>
+<div class="actions">
+<button class="back" onclick="go(2)">← Back</button>
+<button class="next" onclick="go(4)">Next →</button>
+</div>
+</section>
+
+<!-- PREDICTION -->
+<section class="page" id="p4">
+<h2>🤖 Smart Waste Prediction</h2>
+<div class="card">
+<label>Vegetable Name</label>
+<input id="pv" placeholder="Tomato">
+<label>Quantity (KG)</label>
+<input id="pq" type="number" min="0">
+<label>Storage Days</label>
+<input id="pd" type="number" min="0">
+<label>Storage Condition</label>
+<select id="pc">
+<option value="good">Good</option>
+<option value="normal">Normal</option>
+<option value="poor">Poor</option>
+</select>
+<button onclick="predict()">Predict Waste Risk</button>
+<div id="pr"></div>
+<p class="small">Demo rule-based estimate, not scientifically validated AI.</p>
+</div>
+<div class="actions">
+<button class="back" onclick="go(3)">← Back</button>
+<button class="next" onclick="go(5)">Next →</button>
+</div>
+</section>
+
+<!-- ADMIN -->
+<section class="page" id="p5">
+<h2>📊 Admin Dashboard</h2>
+<div class="stat">Vendor Stocks<br><b id="ac1">0</b></div>
+<div class="stat">Hotel Stocks<br><b id="ac2">0</b></div>
+<div class="stat">Listings<br><b id="ac3">0</b></div>
+<div class="stat">Requests<br><b id="ac4">0</b></div>
+<div class="card">
+<h3>Vendor Records</h3><div id="av"></div>
+</div>
+<div class="card">
+<h3>Hotel Records</h3><div id="ah"></div>
+</div>
+<div class="card">
+<h3>Marketplace Records</h3><div id="am"></div>
+</div>
+<button onclick="refresh()">Refresh Dashboard</button>
+<div class="actions">
+<button class="back" onclick="go(4)">← Back</button>
+<button class="next" onclick="go(6)">Next →</button>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="p6">
+<h2>🌱 About SMARTVEG</h2>
+<p>SMARTVEG is a smart vegetable waste management initiative for Dapoli.</p>
+<h3>Objectives</h3>
+<ul>
+<li>Reduce vegetable wastage.</li>
+<li>Improve stock management.</li>
+<li>Connect vendors and hotels.</li>
+<li>Predict vegetable waste risk.</li>
+<li>Promote compost and liquid fertilizer production.</li>
+</ul>
+<h3>Our Vision</h3>
+<p>Pre-Waste Action – Turning Waste into Value.</p>
+<div class="card">
+<h3>Save Food • Reduce Waste • Build a Sustainable Future</h3>
+</div>
+<div class="actions">
+<button class="back" onclick="go(5)">← Back</button>
+<button class="next" onclick="go(0)">Home</button>
+</div>
+</section>
+
+</main>
+<footer>🌱 SMARTVEG – Smart Vegetable Waste Management System</footer>
+
+<script>
+function go(n){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+ window.scrollTo(0,0);
+ refresh();
+}
+function data(k){
+ try{return JSON.parse(localStorage.getItem(k)||'[]')}
+ catch(e){return []}
+}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function val(id){return document.getElementById(id).value.trim()}
+function num(id){return Number(val(id))}
+function photo(input,id){
+ let f=input.files[0];
+ if(!f)return;
+ if(f.size>3*1024*1024){alert('Photo must be below 3 MB');input.value='';return}
+ let r=new FileReader();
+ r.onload=()=>{
+ let img=document.getElementById(id);
+ img.src=r.result;img.style.display='block';
+ };
+ r.readAsDataURL(f);
+}
+function login(type){
+ if(type==='vendor'){
+ if(!val('vn')||!val('vs'))return alert('Enter vendor and shop name');
+ localStorage.setItem('vendor',val('vn'));
+ localStorage.setItem('shop',val('vs'));
+ document.getElementById('vw').innerText='Welcome '+val('vn')+' - '+val('vs');
+ }else{
+ if(!val('hn')||!val('hm'))return alert('Enter hotel and manager name');
+ localStorage.setItem('hotel',val('hn'));
+ localStorage.setItem('manager',val('hm'));
+ document.getElementById('hw').innerText='Welcome '+val('hm')+' - '+val('hn');
+ }
+}
+function addVendor(){
+ let veg=val('vv'),q=val('vq'),b=val('vb'),s=val('vsell');
+ if(!veg||q===''||b===''||s===''||+q<=0||+b<0||+s<0)return alert('Enter valid stock details');
+ let a=data('vendorStocks');
+ a.push({veg,q:+q,b:+b,s:+s,vendor:localStorage.getItem('vendor')||'Vendor',date:new Date().toLocaleString()});
+ save('vendorStocks',a);
+ ['vv','vq','vb','vsell'].forEach(x=>document.getElementById(x).value='');
+ refresh();alert('Stock added successfully');
+}
+function addHotel(){
+ let veg=val('hv'),q=val('hq');
+ if(!veg||q===''||+q<=0)return alert('Enter valid hotel stock');
+ let a=data('hotelStocks');
+ a.push({veg,q:+q,hotel:localStorage.getItem('hotel')||'Hotel',date:new Date().toLocaleString()});
+ save('hotelStocks',a);
+ document.getElementById('hv').value='';
+ document.getElementById('hq').value='';
+ refresh();alert('Hotel stock added');
+}
+function postMarket(){
+ let veg=val('mv'),q=val('mq'),p=val('mp');
+ if(!veg||q===''||p===''||+q<=0||+p<0)return alert('Enter valid details');
+ let a=data('market');
+ a.push({veg,q:+q,p:+p,v:localStorage.getItem('vendor')||'Vendor'});
+ save('market',a);
+ ['mv','mq','mp'].forEach(x=>document.getElementById(x).value='');
+ refresh();alert('Stock posted');
+}
+function requestItem(i){
+ let a=data('market'),x=a[i];
+ if(!x)return;
+ let hotel=localStorage.getItem('hotel');
+ if(!hotel){alert('Hotel login required');go(2);return}
+ let q=prompt('Enter required quantity in KG. Available: '+x.q);
+ if(q===null)return;
+ q=Number(q);
+ if(!Number.isFinite(q)||q<=0||q>x.q)return alert('Invalid quantity');
+ let r=data('requests');
+ r.push({hotel,vendor:x.v,veg:x.veg,q,status:'Pending'});
+ save('requests',r);refresh();alert('Purchase request sent');
+}
+function profit(){
+ let s=val('sold'),w=val('waste'),c=val('cost');
+ if(s===''||w===''||c===''||+s<0||+w<0||+c<0)return alert('Enter valid numbers');
+ let a=data('vendorStocks'),x=a[a.length-1];
+ if(!x)return alert('Add stock first');
+ if(+s+ +w>x.q)return alert('Sold and wasted quantity cannot exceed stock');
+ let result=(+s*x.s)-(x.q*x.b)-(+c);
+ document.getElementById('profitResult').innerHTML=
+ '<div class="card"><h3>'+(result>=0?'Profit':'Loss')+': ₹'+Math.abs(result).toFixed(2)+'</h3><p>Sales: ₹'+(+s*x.s).toFixed(2)+'</p><p>Wasted: '+w+' KG</p></div>';
+}
+function predict(){
+ let veg=val('pv'),q=val('pq'),d=val('pd'),c=val('pc');
+ if(!veg||q===''||d===''||+q<=0||+d<0)return alert('Enter valid details');
+ let risk=(+d>=3?2:0)+(+d>=5?2:0)+(c==='normal'?1:0)+(c==='poor'?3:0)+(+q>=50?1:0);
+ let level=risk>=5?'HIGH':risk>=3?'MEDIUM':'LOW';
+ document.getElementById('pr').innerHTML='<div class="card"><h3>'+level+' WASTE RISK</h3><p>'+veg+' – '+q+' KG</p><p>'+(level==='HIGH'?'Use or sell immediately.':level==='MEDIUM'?'Prioritise early use and monitor.':'Continue proper storage and monitoring.')+'</p></div>';
+}
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function table(h,rows){
+ if(!rows.length)return '<p>No records available.</p>';
+ return '<div style="overflow-x:auto"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+
+ rows.map(r=>'<tr>'+r.map(x=>'<td>'+safe(x)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function refresh(){
+ let v=data('vendorStocks'),h=data('hotelStocks'),m=data('market'),r=data('requests');
+ document.getElementById('vt').innerHTML=table(['Vegetable','KG','Buy ₹','Sell ₹'],v.map(x=>[x.veg,x.q,x.b,x.s]));
+ document.getElementById('vh').innerHTML=table(['Date','Vegetable','KG'],v.map(x=>[x.date,x.veg,x.q]));
+ document.getElementById('ht').innerHTML=table(['Vegetable','KG'],h.map(x=>[x.veg,x.q]));
+ document.getElementById('hh').innerHTML=table(['Date','Vegetable','KG'],h.map(x=>[x.date,x.veg,x.q]));
+ document.getElementById('mt').innerHTML=m.length?'<div style="overflow-x:auto"><table><tr><th>Vendor</th><th>Vegetable</th><th>KG</th><th>Price</th><th>Action</th></tr>'+m.map((x,i)=>'<tr><td>'+safe(x.v)+'</td><td>'+safe(x.veg)+'</td><td>'+x.q+'</td><td>₹'+x.p+'</td><td><button onclick="requestItem('+i+')">Request</button></td></tr>').join('')+'</table></div>':'<p>No vegetables available.</p>';
+ document.getElementById('rt').innerHTML=table(['Hotel','Vendor','Vegetable','KG','Status'],r.map(x=>[x.hotel,x.vendor,x.veg,x.q,x.status]));
+ document.getElementById('ac1').innerText=v.length;
+ document.getElementById('ac2').innerText=h.length;
+ document.getElementById('ac3').innerText=m.length;
+ document.getElementById('ac4').innerText=r.length;
+ document.getElementById('av').innerHTML=table(['Vendor','Vegetable','KG'],v.map(x=>[x.vendor,x.veg,x.q]));
+ document.getElementById('ah').innerHTML=table(['Hotel','Vegetable','KG'],h.map(x=>[x.hotel,x.veg,x.q]));
+ document.getElementById('am').innerHTML=table(['Vendor','Vegetable','KG','Price'],m.map(x=>[x.v,x.veg,x.q,x.p]));
+}
+window.onload=function(){
+ let v=localStorage.getItem('vendor'),s=localStorage.getItem('shop');
+ let h=localStorage.getItem('hotel'),m=localStorage.getItem('manager');
+ if(v&&s){document.getElementById('vw').innerText='Welcome '+v+' - '+s;document.getElementById('vn').value=v;document.getElementById('vs').value=s}
+ if(h&&m){document.getElementById('hw').innerText='Welcome '+m+' - '+h;document.getElementById('hn').value=h;document.getElementById('hm').value=m}
+ refresh();
+};
+</script>
+</body>
+</html>
